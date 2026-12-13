@@ -10,7 +10,7 @@
     <ul id="list"></ul>
 
     <script>
-        fetch('/api/products/')
+        fetch('/api/products')
             .then(res=>res.json())
             .then(data=>{
                 const list = document.getElementById('list');
