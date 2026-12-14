@@ -58,7 +58,37 @@ if(detailAdd){
         addToCart(1,qty);
     });
 }
+// ===== CART PAGE: show items and total =====
+function showCart() {
+  const table = document.getElementById("cart-items");
+  if (!table) return; // not the cart page
 
+  if (cart.length === 0) {
+    table.innerHTML = '<tr><td colspan="5">Your cart is empty.</td></tr>';
+    document.getElementById("cart-total").textContent = 0;
+    return;
+  }
+
+  // one row for each item
+  table.innerHTML = cart.map(item => {
+    const p = products.find(prod => prod.id === item.id);
+    return `
+      <tr>
+        <td>${p.name}</td>
+        <td>Rs.${p.price}</td>
+        <td><input type="number" min="1" value="${item.qty}" class="form-control" style="width: 80px;" onchange="changeQty(${item.id}, this.value)"></td>
+        <td>Rs.${p.price * item.qty}</td>
+        <td><button class="btn btn-sm btn-outline-danger" onclick="removeItem(${item.id})">Remove</button></td>
+      </tr>`;
+  }).join("");
+
+  // running total
+  const total = cart.reduce((sum, item) => {
+    const p = products.find(prod => prod.id === item.id);
+    return sum + p.price * item.qty;
+  }, 0);
+  document.getElementById("cart-total").textContent = total;
+}
 function changeQty(id,qty){
     const item = cart.find(i => i.id === id);
     item.qty = Number(value) >=1 ? Number(value) : 1;
@@ -68,7 +98,13 @@ function removeItem(id){
     cart= cart.filter(item=>item.id!==id);
     saveCart();
 }
-
+// ===== CHECKOUT FORM =====
+// returns true if the input matches the pattern, otherwise shows the error
+function check(id, pattern, message) {
+  const ok = pattern.test(document.getElementById(id).value.trim());
+  document.getElementById(id + "-error").textContent = ok ? "" : message;
+  return ok;
+}
 
 const form = document.getElementById("checkout-form");
 if(form){
