@@ -1,3 +1,8 @@
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let products =[];
+
+
+
 const form = document.getElementById("checkout-form");
 if(form){
     form.addEventListener("submit",e=>{
