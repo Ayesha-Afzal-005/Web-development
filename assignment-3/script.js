@@ -45,7 +45,13 @@ fetch("product.json")
   `).join("");
 }
 
-
+const detailAdd = document.getElementById("detail-add");
+if(detailAdd){
+    detail.addEventListener("click",()=>{
+        const qty = Number(document.getElementById("qty").value);
+        addToCart(1,qty);
+    });
+}
 
 const form = document.getElementById("checkout-form");
 if(form){
