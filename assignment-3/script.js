@@ -1,7 +1,29 @@
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
 let products =[];
 
+function addToCart(id,qty){
+    const item = cart.find(i => i.id === id);
+    if(item){
+        item.qty += qty;
+    }else{
+        cart.push({id:id, qty:qty});
+    }
+}
+showCount();
 
+function showCount(){
+    const count =  cart.reduce((sum,qty)=>sum+qty,0);
+    document.getElementById("card-count").innerText = count;
+}
+
+fetch("product.json")
+    .then(res=>res.json())
+    .then(data=>{
+        products = data;
+        showCount();
+});
+
+ 
 
 const form = document.getElementById("checkout-form");
 if(form){
