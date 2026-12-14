@@ -59,6 +59,11 @@ if(detailAdd){
     });
 }
 
+function changeQty(id,qty){
+    const item = cart.find(i => i.id === id);
+    item.qty = Number(value) >=1 ? Number(value) : 1;
+    saveCart();
+}
 function removeItem(id){
     cart= cart.filter(item=>item.id!==id);
     saveCart();
