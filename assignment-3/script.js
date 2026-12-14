@@ -13,6 +13,7 @@ function addToCart(id,qty){
     }else{
         cart.push({id:id, qty:qty});
     }
+    saveCart();
 }
 showCount();
 
