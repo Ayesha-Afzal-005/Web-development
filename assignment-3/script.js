@@ -6,6 +6,7 @@ function saveCart(){
     localStorage.setItem("cart",JSON.stringify(cart));
     showCount();
 }
+
 function addToCart(id,qty){
     const item = cart.find(i => i.id === id);
     if(item){
@@ -26,6 +27,7 @@ fetch("product.json")
     .then(res=>res.json())
     .then(data=>{
         products = data;
+        showProducts();
         showCount();
 });
 
@@ -91,11 +93,13 @@ function showCart() {
 }
 function changeQty(id,qty){
     const item = cart.find(i => i.id === id);
-    item.qty = Number(value) >=1 ? Number(value) : 1;
+    item.qty = Number(qty) >=1 ? Number(qty) : 1;
+    showCart();
     saveCart();
 }
 function removeItem(id){
     cart= cart.filter(item=>item.id!==id);
+    showCart();
     saveCart();
 }
 // ===== CHECKOUT FORM =====
@@ -117,7 +121,11 @@ if(form){
         const address = check("address", /^.{5,}$/,"Enter your address (at least 5 characters).");
 
         if(name && email && phone && address){
-            alert("Order placed! Thank you.");
+            document.getElementById("success").textContent = "Order placed! Thank you.";
+            cart = [];
+            saveCart();
+            showCart();
+            form.reset();
         }
     })
 }
