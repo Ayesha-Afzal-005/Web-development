@@ -1,6 +1,11 @@
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
 let products =[];
 
+
+function saveCart(){
+    localStorage.setItem("cart",JSON.stringify(cart));
+    showCount();
+}
 function addToCart(id,qty){
     const item = cart.find(i => i.id === id);
     if(item){
@@ -47,11 +52,17 @@ fetch("product.json")
 
 const detailAdd = document.getElementById("detail-add");
 if(detailAdd){
-    detail.addEventListener("click",()=>{
+    detailAdd.addEventListener("click",()=>{
         const qty = Number(document.getElementById("qty").value);
         addToCart(1,qty);
     });
 }
+
+function removeItem(id){
+    cart= cart.filter(item=>item.id!==id);
+    saveCart();
+}
+
 
 const form = document.getElementById("checkout-form");
 if(form){
