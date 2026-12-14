@@ -23,7 +23,29 @@ fetch("product.json")
         showCount();
 });
 
- 
+ function showProducts() {
+  const list = document.getElementById("product-list");
+  if (!list) return; // not the home page
+
+  list.innerHTML = products.map(p => `
+    <div class="col-6 col-md-3">
+      <div class="collection-card d-flex flex-column h-100">
+        <a href="product.html">
+          <div class="card-image-wrapper">
+            <img src="${p.image}" alt="${p.name}" class="card-img">
+          </div>
+        </a>
+        <div class="pt-2 d-flex flex-column flex-grow-1">
+          <h3 class="h6 fw-bold text-dark mb-1">${p.name}</h3>
+          <p class="fw-bold text-dark mb-2">Rs.${p.price}</p>
+          <button class="btn btn-dark w-100 mt-auto text-uppercase fw-bold" onclick="addToCart(${p.id}, 1)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+
 
 const form = document.getElementById("checkout-form");
 if(form){
