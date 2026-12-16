@@ -23,7 +23,7 @@ function showCount(){
     document.getElementById("cart-count").innerText = count;
 }
 
-fetch("product.json")
+fetch("/api/products")
     .then(res=>res.json())
     .then(data=>{
         products = data;
