@@ -19,8 +19,8 @@ function addToCart(id,qty){
 showCount();
 
 function showCount(){
-    const count =  cart.reduce((sum,qty)=>sum+qty,0);
-    document.getElementById("card-count").innerText = count;
+    const count =  cart.reduce((sum,item)=>sum+item.qty,0);
+    document.getElementById("cart-count").innerText = count;
 }
 
 fetch("product.json")
