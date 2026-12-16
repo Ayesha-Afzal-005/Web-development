@@ -27,3 +27,16 @@ const products = [
     image: "https://zellbury.com/cdn/shop/files/WULC26E34227_4.jpg?v=1777551570&width=800"
   }
 ];
+async function seed(){
+    try{
+            await mongoose.connect("mongodb://127.0.0.1:27017/zellbury");
+            await Product.deleteMany({});      // clear old products
+            await Product.insertMany(products); // add the new ones
+        console.log("Product added to the database");
+    }catch(err){
+        console.log("Error:",err.message);
+    }
+    await mongoose.disconnect();
+}
+
+seed();
