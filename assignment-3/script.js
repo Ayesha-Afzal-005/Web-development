@@ -29,6 +29,7 @@ fetch("product.json")
         products = data;
         showProducts();
         showCount();
+        showCart();
 });
 
  function showProducts() {
