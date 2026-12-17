@@ -12,7 +12,7 @@ app.use((req, res, next) => {
   next();
 });
 
-// show the frontend (the assignment-4 folder)
+// show the frontend
 app.use(express.static(path.join(__dirname, "..")));
 
 mongoose.connect(process.env.MONGO_URL)
