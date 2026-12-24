@@ -38,35 +38,86 @@
 
     <section class="pb-5 bg-white">
         <div class="container px-3 px-md-4">
-            <% if (!products || products.length === 0) { %>
+            <form action="/#products-section" method="GET" class="row g-2 mb-3">
+                <div class="col-12 col-md-4">
+                    <input type="text" name="q" value="<%= q %>" class="form-control" placeholder="Search products">
+                </div>
+                <div class="col-6 col-md-3">
+                    <select name="category" class="form-select">
+                        <option value="">All categories</option>
+                        <% categories.forEach((c) => { %>
+                            <option value="<%= c %>" <%= c === category ? "selected" : "" %>><%= c %></option>
+                        <% }) %>
+                    </select>
+                </div>
+                <div class="col-6 col-md-3">
+                    <select name="sort" class="form-select">
+                        <option value="newest" <%= sort === "newest" ? "selected" : "" %>>Newest</option>
+                        <option value="price_asc" <%= sort === "price_asc" ? "selected" : "" %>>Price: low to high</option>
+                        <option value="price_desc" <%= sort === "price_desc" ? "selected" : "" %>>Price: high to low</option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-2">
+                    <button type="submit" class="btn btn-dark w-100 text-uppercase fw-bold">Search</button>
+                </div>
+            </form>
+
+            <% if (allCount === 0) { %>
                 <p class="text-center text-muted py-5 mb-0">No products available</p>
             <% } else { %>
-                <div class="row g-3 g-md-4">
-                    <% products.forEach((product) => { %>
-                        <div class="col-6 col-md-3">
-                            <div class="collection-card d-flex flex-column h-100">
-                                <a href="/products/<%= product._id %>">
-                                    <div class="card-image-wrapper">
-                                        <img src="<%= product.image || 'https://zellbury.com/cdn/shop/files/WPWQ121135_-_6.png?v=1792590385&width=800' %>"
-                                             alt="<%= product.name %>"
-                                             class="card-img">
-                                    </div>
-                                </a>
-                                <div class="pt-2 d-flex flex-column flex-grow-1">
-                                    <h3 class="h6 fw-bold text-dark mb-1">
-                                        <a href="/products/<%= product._id %>" class="text-dark text-decoration-none">
-                                            <%= product.name %>
-                                        </a>
-                                    </h3>
-                                    <p class="fw-bold text-dark mb-2">Rs.<%= Number(product.price).toFixed(2) %></p>
-                                    <a href="/products/<%= product._id %>" class="btn btn-dark w-100 mt-auto text-uppercase fw-bold">
-                                        View Product
+                <p class="text-muted small">Showing <%= products.length %> of <%= total %> products</p>
+
+                <% if (total === 0) { %>
+                    <p class="text-center text-muted py-5 mb-0">No products match your search</p>
+                <% } else { %>
+                    <div class="row g-3 g-md-4">
+                        <% products.forEach((product) => { %>
+                            <div class="col-6 col-md-3">
+                                <div class="collection-card d-flex flex-column h-100">
+                                    <a href="/products/<%= product._id %>">
+                                        <div class="card-image-wrapper">
+                                            <img src="<%= product.image || 'https://zellbury.com/cdn/shop/files/WPWQ121135_-_6.png?v=1792590385&width=800' %>"
+                                                 alt="<%= product.name %>"
+                                                 class="card-img">
+                                        </div>
                                     </a>
+                                    <div class="pt-2 d-flex flex-column flex-grow-1">
+                                        <% if (product.stock === 0) { %>
+                                            <span class="badge bg-danger align-self-start mb-1">Out of stock</span>
+                                        <% } else if (product.stock < L) { %>
+                                            <span class="badge bg-warning text-dark align-self-start mb-1">Low stock</span>
+                                        <% } %>
+                                        <h3 class="h6 fw-bold text-dark mb-1">
+                                            <a href="/products/<%= product._id %>" class="text-dark text-decoration-none">
+                                                <%= product.name %>
+                                            </a>
+                                        </h3>
+                                        <p class="fw-bold text-dark mb-2">Rs.<%= Number(product.price).toFixed(2) %></p>
+                                        <a href="/products/<%= product._id %>" class="btn btn-dark w-100 mt-auto text-uppercase fw-bold">
+                                            View Product
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    <% }) %>
-                </div>
+                        <% }) %>
+                    </div>
+
+                    <nav class="mt-4">
+                        <ul class="pagination justify-content-center flex-wrap">
+                            <li class="page-item <%= page === 1 ? 'disabled' : '' %>">
+                                <a class="page-link text-dark" href="<%= pageUrl(Math.max(1, page - 1)) %>">Previous</a>
+                            </li>
+                            <% for (let i = 1; i <= totalPages; i++) { %>
+                                <li class="page-item">
+                                    <a class="page-link <%= i === page ? 'bg-dark border-dark text-white' : 'text-dark' %>" href="<%= pageUrl(i) %>"><%= i %></a>
+                                </li>
+                            <% } %>
+                            <li class="page-item <%= page === totalPages ? 'disabled' : '' %>">
+                                <a class="page-link text-dark" href="<%= pageUrl(Math.min(totalPages, page + 1)) %>">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                <% } %>
             <% } %>
         </div>
     </section>
