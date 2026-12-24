@@ -1,69 +1,37 @@
-<%- include('partials/header', { title: "Kurta Trouser - 1135 - ZELLBURY" }) %>
-    <!-- MAIN PRODUCT SECTION -->
+<%- include('partials/header', { title: title, isHome: false }) %>
     <main class="container-fluid px-3 px-md-5 my-4">
         <div class="pdp-main-layout">
-            <!-- LEFT SIDE: -->
             <div class="pdp-left-gallery">
                 <div class="product-grid-gallery">
-                    <img src="https://zellbury.com/cdn/shop/files/WPWQ121135_-_6.png?v=1792590385&amp;width=800" alt="Kurta Trouser View 1" class="gallery-img">
-                    <img src="https://zellbury.com/cdn/shop/files/WPWQ121135_-_2.png?v=1792590387&amp;width=800" alt="Kurta Trouser View 2" class="gallery-img">
-                    <img src="https://zellbury.com/cdn/shop/files/WPWQ121135_-_5.png?v=1792590388&amp;width=800" alt="Kurta Trouser View 3" class="gallery-img">
-                    <img src="https://zellbury.com/cdn/shop/files/WPWQ121135_-_3.png?v=1792590384&amp;width=800" alt="Kurta Trouser View 4" class="gallery-img">
+                    <img src="<%= product.image || 'https://zellbury.com/cdn/shop/files/WPWQ121135_-_6.png?v=1792590385&width=800' %>"
+                         alt="<%= product.name %>"
+                         class="gallery-img">
                 </div>
             </div>
 
-            <!-- RIGHT SIDE -->
             <div class="pdp-right-details">
                 <div class="product-details-pane">
-
-                    <!-- Title & Price -->
                     <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h1 class="h4 fw-bold text-dark mb-0">Kurta Trouser - 1135</h1>
-                        <span class="h4 fw-bold text-dark mb-0">Rs.3,390</span>
+                        <h1 class="h4 fw-bold text-dark mb-0"><%= product.name %></h1>
+                        <span class="h4 fw-bold text-dark mb-0">Rs.<%= Number(product.price).toFixed(2) %></span>
                     </div>
 
-                    <!-- Category Tags -->
                     <div class="d-flex flex-wrap gap-2 mb-3">
-                        <span class="badge bg-light text-secondary border fw-normal px-2 py-1 rounded-2">Viscose</span>
-                        <span class="badge bg-light text-secondary border fw-normal px-2 py-1 rounded-2">Printed</span>
-                        <span class="badge bg-light text-secondary border fw-normal px-2 py-1 rounded-2">2 Piece</span>
-                        <span class="badge bg-light text-secondary border fw-normal px-2 py-1 rounded-2">Kurta Trouser</span>
+                        <span class="badge bg-light text-secondary border fw-normal px-2 py-1 rounded-2">
+                            <%= product.category %>
+                        </span>
+                        <span class="badge <%= product.stock > 0 ? 'bg-success' : 'bg-danger' %> fw-normal px-2 py-1 rounded-2">
+                            <%= product.stock > 0 ? 'In stock' : 'Out of stock' %>
+                        </span>
                     </div>
 
-                    <!-- Size Selection -->
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <span class="fw-bold small text-dark">Size:</span>
-                        <a href="#" class="small text-dark text-decoration-underline">Size Chart &amp; Guide</a>
-                    </div>
-                    <div class="d-flex gap-2 mb-4">
-                        <button class="btn btn-outline-dark px-3 py-2 fw-semibold">S</button>
-                        <button class="btn btn-outline-dark px-3 py-2 fw-semibold active">M</button>
-                        <button class="btn btn-outline-dark px-3 py-2 fw-semibold">L</button>
-                        <button class="btn btn-outline-dark px-3 py-2 fw-semibold">XL</button>
-                    </div>
-
-                    <!-- Quantity & Add to Cart -->
-                    <div class="row g-2 align-items-center mb-4">
-                        <div class="col-4 col-md-3">
-                            <label class="form-label small fw-bold mb-1">Quantity</label>
-                            <select class="form-select border-dark">
-                                <option value="1" selected>1</option>
-                                <option value="2">2</option>
-                                <option value="3">3</option>
-                                <option value="4">4</option>
-                            </select>
-                        </div>
-                        <div class="col-8 col-md-9 pt-4">
-                            <button class="btn btn-dark w-100 py-2 text-uppercase fw-bold">
-                                Add to Cart
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Description Text -->
-                    <p class="small text-secondary mb-0">
-                        Elegant printed kurta trouser set crafted from soft viscose fabric. Perfect for women seeking comfort and style in traditional daily wear.
+                    <p class="small text-secondary mb-4">
+                        <%= product.description || 'No description available.' %>
                     </p>
+
+                    <a href="/" class="btn btn-outline-dark text-uppercase fw-bold">
+                        Back to Store
+                    </a>
                 </div>
             </div>
         </div>

@@ -1,0 +1,7 @@
+<%- include('partials/header', { title: title || 'Not Found - ZELLBURY', isHome: false }) %>
+    <main class="container py-5 text-center">
+        <h1 class="display-5 fw-bold text-dark mb-2"><%= message || 'Page not found' %></h1>
+        <p class="text-muted mb-4">The page or product you requested could not be found.</p>
+        <a href="/" class="btn btn-dark text-uppercase fw-bold">Return Home</a>
+    </main>
+<%- include('partials/footer') %>

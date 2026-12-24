@@ -11,6 +11,24 @@ app.use(express.static(path.join(__dirname, "public")));
 
 app.use("/", require("./routes/shop"));
 
+// Catch-all 404 handler for unknown URLs
+app.use((req, res) => {
+  res.status(404).render("404", {
+    title: "Page not found - ZELLBURY",
+    isHome: false,
+    message: "Page not found",
+  });
+});
+
+// Error-handling middleware (4 parameters, registered last)
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).render("500", {
+    title: "Server Error - ZELLBURY",
+    isHome: false,
+  });
+});
+
 if (!process.env.MONGO_URI) {
   console.error("Could not connect to MongoDB: MONGO_URI is not set in .env");
   process.exit(1);
