@@ -1,0 +1,31 @@
+<%- include('../partials/header', { title: title, isHome: isHome }) %>
+<div class="container py-5" style="max-width: 600px;">
+    <h1 class="h3 fw-bold mb-3"><%= heading %></h1>
+    <% if (errors.length) { %>
+        <div class="alert alert-danger">
+            <% errors.forEach((e) => { %><div><%= e %></div><% }) %>
+        </div>
+    <% } %>
+    <form action="<%= action %>" method="POST">
+        <label class="form-label">Name</label>
+        <input type="text" name="name" value="<%= values.name %>" class="form-control mb-3">
+        <label class="form-label">Price</label>
+        <input type="text" name="price" value="<%= values.price %>" class="form-control mb-3">
+        <label class="form-label">Category</label>
+        <select name="category" class="form-select mb-3">
+            <option value="">Choose a category</option>
+            <% categories.forEach((c) => { %>
+                <option value="<%= c %>" <%= values.category === c ? "selected" : "" %>><%= c %></option>
+            <% }) %>
+        </select>
+        <label class="form-label">Image URL</label>
+        <input type="text" name="image" value="<%= values.image %>" class="form-control mb-3">
+        <label class="form-label">Description</label>
+        <textarea name="description" class="form-control mb-3" rows="3"><%= values.description %></textarea>
+        <label class="form-label">Stock</label>
+        <input type="text" name="stock" value="<%= values.stock %>" class="form-control mb-3">
+        <button type="submit" class="btn btn-dark">Save</button>
+        <a href="/admin/products" class="btn btn-outline-dark">Cancel</a>
+    </form>
+</div>
+<%- include('../partials/footer') %>
