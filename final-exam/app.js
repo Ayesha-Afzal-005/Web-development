@@ -1,5 +1,6 @@
 ﻿require("dotenv").config();
 const express = require("express");
+const mongoose = require("mongoose");
 const path = require("path");
 
 const app = express();
@@ -10,7 +11,22 @@ app.use(express.static(path.join(__dirname, "public")));
 
 app.use("/", require("./routes/shop"));
 
+if (!process.env.MONGO_URI) {
+  console.error("Could not connect to MongoDB: MONGO_URI is not set in .env");
+  process.exit(1);
+}
+
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log("Server running on port " + PORT);
-});
+
+mongoose
+  .connect(process.env.MONGO_URI, { serverSelectionTimeoutMS: 8000 })
+  .then(() => {
+    console.log("Connected to MongoDB");
+    app.listen(PORT, () => {
+      console.log("Server running on port " + PORT);
+    });
+  })
+  .catch((err) => {
+    console.error("Could not connect to MongoDB: " + err.message);
+    process.exit(1);
+  });
