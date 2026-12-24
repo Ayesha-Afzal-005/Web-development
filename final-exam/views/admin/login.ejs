@@ -1,0 +1,13 @@
+<%- include('../partials/header', { title: title, isHome: isHome }) %>
+<div class="container py-5" style="max-width: 420px;">
+    <h1 class="h3 fw-bold text-center mb-4">Admin Login</h1>
+    <% if (error) { %>
+        <div class="alert alert-danger"><%= error %></div>
+    <% } %>
+    <form action="/admin/login" method="POST">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" id="password" name="password" class="form-control mb-3" required>
+        <button type="submit" class="btn btn-dark w-100 text-uppercase fw-bold">Log in</button>
+    </form>
+</div>
+<%- include('../partials/footer') %>

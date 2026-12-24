@@ -2,6 +2,13 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const path = require("path");
+const session = require("express-session");
+const flash = require("connect-flash");
+
+if (!process.env.SESSION_SECRET) {
+  console.error("SESSION_SECRET is not set in .env");
+  process.exit(1);
+}
 
 const app = express();
 
@@ -9,6 +16,19 @@ app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 app.use(express.static(path.join(__dirname, "public")));
 
+// read form data, then set up session and flash messages (order matters)
+app.use(express.urlencoded({ extended: false }));
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: { httpOnly: true, maxAge: 1000 * 60 * 60 },
+  })
+);
+app.use(flash());
+
+app.use("/admin", require("./routes/admin"));
 app.use("/", require("./routes/shop"));
 
 // Catch-all 404 handler for unknown URLs
